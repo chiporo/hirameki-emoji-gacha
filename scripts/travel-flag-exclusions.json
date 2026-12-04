@@ -1,0 +1,14 @@
+{
+  "checkedOn": "2026-11-12",
+  "policy": "Exclude flags where all areas have a MOFA danger level of at least 2 or a nationwide request to refrain from travel.",
+  "sources": [
+    "https://www.anzen.mofa.go.jp/kiken_list.html",
+    "https://www.anzen.mofa.go.jp/info/pcinfectionspothazardinfo_035.html"
+  ],
+  "countryCodes": [
+    "AE", "AF", "BF", "BH", "BI", "BY", "CF", "ER", "GN", "GW",
+    "HT", "IL", "IQ", "IR", "JO", "KP", "KW", "LB", "LY", "ML",
+    "MM", "NE", "NG", "OM", "PK", "PS", "QA", "RU", "SA", "SD",
+    "SO", "SS", "SY", "TD", "UA", "VE", "YE"
+  ]
+}
