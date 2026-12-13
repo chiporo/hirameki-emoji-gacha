@@ -459,7 +459,64 @@ async function copyText(value, message, manualSelection) {
   return copied;
 }
 
-drawButton.addEventListener('click', startDraw);
+// A tap and a completed turn both use the same draw action.
+function bindLever(button) {
+  const lever = button.querySelector('.lever');
+  let drag = null;
+  let turned = false;
+
+  button.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    turned = false;
+    if (pending) return;
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    button.setPointerCapture(event.pointerId);
+    drag = {
+      id: event.pointerId, x, y, angle: 0,
+      previous: Math.atan2(event.clientY - y, event.clientX - x),
+      nearCenter: Math.hypot(event.clientX - x, event.clientY - y) < 8
+    };
+  });
+
+  button.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (Math.hypot(dx, dy) < 8) return;
+    const next = Math.atan2(dy, dx);
+    const delta = next - drag.previous;
+    if (!drag.nearCenter) drag.angle += Math.atan2(Math.sin(delta), Math.cos(delta));
+    drag.nearCenter = false;
+    drag.previous = next;
+    if (Math.abs(drag.angle) > 0.15) turned = true;
+    if (turned) lever.style.rotate = drag.angle + 'rad';
+  });
+
+  function release(event) {
+    if (drag?.id !== event.pointerId) return;
+    const angle = drag.angle % (2 * Math.PI);
+    drag = null;
+    lever.style.removeProperty('rotate');
+    if (event.type !== 'pointerup' || !turned) return;
+    lever.style.setProperty('--start-angle', angle + 'rad');
+    lever.style.setProperty('--end-angle', angle < 0 ? '-360deg' : '360deg');
+    startDraw();
+  }
+  button.addEventListener('pointerup', release);
+  button.addEventListener('pointercancel', release);
+  button.addEventListener('lostpointercapture', release);
+  button.addEventListener('click', event => {
+    // Ignore the pointer-generated click following a drag, while keeping keyboard activation.
+    if (event.detail && turned) return;
+    lever.style.removeProperty('--start-angle');
+    lever.style.removeProperty('--end-angle');
+    startDraw();
+  });
+}
+bindLever(drawButton);
+
 skipAnimation.addEventListener('change', () => {
   state.settings.skipAnimation = skipAnimation.checked;
   if (skipAnimation.checked && pending) finishAnimation();

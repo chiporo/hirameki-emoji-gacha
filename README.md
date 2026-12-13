@@ -2,6 +2,8 @@
 
 絵文字を1〜3個引き、創作条件と組み合わせた画像生成プロンプトを作る静的サイトです。
 
+個数を選び、赤いレバーを回すかタップすると絵文字が出ます。レバーにフォーカスして Enter キーやスペースキーでも引けます。
+
 [ひらめき！絵文字ガチャを開く](https://chiporo.github.io/hirameki-emoji-gacha/)
 
 ## 公開と更新
@@ -42,9 +44,11 @@ node --test tests/engine.test.mjs
 | `dist/engine.mjs` | 抽選とプロンプト生成 |
 | `dist/options.mjs` | 創作条件と除外設定 |
 | `dist/emoji.mjs` | 絵文字データ |
+| `dist/capsule-pile.svg` | 筐体の背景カプセル |
+| `dist/*.woff` | 看板・見出し・ボタン用の日本語フォント（必要な文字のみ収録） |
 | `dist/favicon.svg` | 実際のファビコン |
-| `dist/share-card-final.png` | X・noteなどで使う共有サムネイル |
-| `dist/THIRD-PARTY.md` | Unicodeデータの利用条件 |
+| `dist/share-card-robot.jpg` | X・noteなどで使う共有サムネイル |
+| `dist/THIRD-PARTY.md` | Unicodeデータと使用フォントの利用条件 |
 | `scripts/` | 絵文字データ更新用のスクリプトと国旗設定 |
 | `tests/` | 既存の自動テスト |
 

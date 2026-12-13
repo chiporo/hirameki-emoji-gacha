@@ -12,7 +12,7 @@
 
 ## 維持するもの
 
-既存のデザイン・PCとスマホのレイアウト・抽選ロジック・絵文字分類・創作条件・
+ロボット型の筐体・レバーの回転とタップ操作・PCとスマホのレイアウト・抽選ロジック・絵文字分類・創作条件・
 プロンプト文・除外設定・ロック・お気に入り・履歴・コピー・紙とカプセルの演出を維持してください。
 localStorageの保存キー `hirameki-emoji-v1` とデータ構造は変えないでください。
 
@@ -21,6 +21,7 @@ localStorageの保存キー `hirameki-emoji-v1` とデータ構造は変えな�
 - 抽選やプロンプトに関わる変更では `node --test tests/engine.test.mjs` を実行します。
 - 表示や操作に関わる変更ではPCとスマホ幅（360〜430px）で確認します。
   CSS、JSモジュール、ファビコンはリポジトリ名のサブパスでも解決できる相対参照を使います。
+- 看板は Mochiy Pop One、見出し・ボタンは M PLUS Rounded 1c を使います。文字を追加する場合はサブセットの収録範囲も確認してください。
 - 公開URLや共有画像を変更する場合は、`dist/index.html` の `og:url`、`og:image`、`twitter:image` を合わせます。
   `note:card` と `twitter:card` は `summary_large_image` を維持します。
 - 公開を伴う変更では、GitHub Actionsのデプロイ結果を確認します。

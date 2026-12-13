@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 208" width="600" height="208">
+  <defs>
+    <style>
+      .coral {color:#fc7569}
+      .mint {color:#50c69f}
+      .blue {color:#51b6ec}
+      .gold {color:#ffc444}
+    </style>
+    <circle id="rim" r="32" fill="none" stroke="#45777a" stroke-width="2.6"/>
+    <g id="halves">
+      <circle r="32" fill="#fffefa"/>
+      <path d="M-32 0 A32 32 0 0 0 32 0Z" fill="currentColor"/>
+    </g>
+
+    <!-- Looking through the clear half, the back of the shell is paler. -->
+    <g id="clear">
+      <use href="#halves"/>
+      <ellipse rx="32" ry="21" fill="currentColor"/>
+      <ellipse rx="32" ry="21" fill="#fffefa" opacity=".68"/>
+      <use href="#rim"/>
+    </g>
+    <g id="tilted">
+      <use href="#halves"/>
+      <ellipse rx="32" ry="9" fill="currentColor"/>
+      <ellipse rx="32" ry="9" fill="#fffefa" opacity=".68"/>
+      <use href="#rim"/>
+    </g>
+    <g id="side">
+      <use href="#halves"/>
+      <use href="#rim"/>
+    </g>
+
+    <!-- When the colored half faces forward it obscures the interior. -->
+    <g id="forward">
+      <use href="#halves"/>
+      <ellipse rx="32" ry="10" fill="currentColor"/>
+      <use href="#rim"/>
+    </g>
+    <g id="front">
+      <use href="#halves"/>
+      <ellipse rx="32" ry="22" fill="currentColor"/>
+      <use href="#rim"/>
+    </g>
+  </defs>
+  <use href="#side" transform="translate(0 101) rotate(41)" class="coral"/>
+  <use href="#clear" transform="translate(59 84) rotate(-26)" class="gold"/>
+  <use href="#forward" transform="translate(120 72) rotate(33)" class="blue"/>
+  <use href="#tilted" transform="translate(180 88) rotate(-61)" class="coral"/>
+  <use href="#side" transform="translate(241 107) rotate(146)" class="mint"/>
+  <use href="#clear" transform="translate(303 114) rotate(-30)" class="gold"/>
+  <use href="#forward" transform="translate(365 103) rotate(86)" class="blue"/>
+  <use href="#side" transform="translate(420 81) rotate(-24)" class="gold"/>
+  <use href="#clear" transform="translate(480 85) rotate(121)" class="mint"/>
+  <use href="#front" transform="translate(540 96) rotate(-32)" class="coral"/>
+
+  <use href="#forward" transform="translate(25 151) rotate(-77)" class="mint"/>
+  <use href="#side" transform="translate(85 132) rotate(129)" class="coral"/>
+  <use href="#clear" transform="translate(145 127) rotate(-16)" class="mint"/>
+  <use href="#front" transform="translate(205 144) rotate(64)" class="blue"/>
+  <use href="#tilted" transform="translate(265 157) rotate(-111)" class="coral"/>
+  <use href="#side" transform="translate(325 163) rotate(35)" class="mint"/>
+  <use href="#clear" transform="translate(385 150) rotate(-48)" class="coral"/>
+  <use href="#forward" transform="translate(445 133) rotate(-119)" class="blue"/>
+  <use href="#tilted" transform="translate(505 138) rotate(22)" class="gold"/>
+  <use href="#side" transform="translate(565 148) rotate(-68)" class="blue"/>
+
+  <use href="#clear" transform="translate(0 201) rotate(-22)" class="gold"/>
+  <use href="#tilted" transform="translate(60 187) rotate(-57)" class="blue"/>
+  <use href="#side" transform="translate(120 180) rotate(113)" class="gold"/>
+  <use href="#forward" transform="translate(180 191) rotate(-29)" class="coral"/>
+  <use href="#clear" transform="translate(240 208) rotate(155)" class="mint"/>
+  <use href="#side" transform="translate(300 214) rotate(-74)" class="blue"/>
+  <use href="#front" transform="translate(360 204) rotate(40)" class="gold"/>
+  <use href="#tilted" transform="translate(420 191) rotate(-103)" class="mint"/>
+  <use href="#side" transform="translate(480 184) rotate(38)" class="coral"/>
+  <use href="#forward" transform="translate(540 190) rotate(-34)" class="mint"/>
+  <use href="#clear" transform="translate(600 203) rotate(139)" class="coral"/>
+</svg>

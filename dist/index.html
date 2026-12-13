@@ -11,20 +11,20 @@
   <meta property="og:title" content="ひらめき！絵文字ガチャ">
   <meta property="og:description" content="絵文字を引いて、今日の画像生成のお題に。AIに渡せるプロンプトもつくれます。">
   <meta property="og:url" content="https://chiporo.github.io/hirameki-emoji-gacha/">
-  <meta property="og:image" content="https://chiporo.github.io/hirameki-emoji-gacha/share-card-final.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://chiporo.github.io/hirameki-emoji-gacha/share-card-robot.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ひらめき！絵文字ガチャ。大きな三行タイトルと電球マーク、月・猫・絵の具のカプセルが入った黄色いガチャ筐体。">
+  <meta property="og:image:alt" content="黄色いロボットが吹き出しで「ひらめき！絵文字ガチャ」と呼びかける。右には月・猫・絵の具のカプセルが入ったガチャ筐体。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="note:card" content="summary_large_image">
   <meta name="twitter:title" content="ひらめき！絵文字ガチャ">
   <meta name="twitter:description" content="絵文字を引いて、今日の画像生成のお題に。AIに渡せるプロンプトもつくれます。">
-  <meta name="twitter:image" content="https://chiporo.github.io/hirameki-emoji-gacha/share-card-final.png">
-  <meta name="twitter:image:alt" content="ひらめき！絵文字ガチャ。大きな三行タイトルと電球マーク、月・猫・絵の具のカプセルが入った黄色いガチャ筐体。">
+  <meta name="twitter:image" content="https://chiporo.github.io/hirameki-emoji-gacha/share-card-robot.jpg">
+  <meta name="twitter:image:alt" content="黄色いロボットが吹き出しで「ひらめき！絵文字ガチャ」と呼びかける。右には月・猫・絵の具のカプセルが入ったガチャ筐体。">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=robot1">
+  <script type="module" src="./app.mjs?v=robot1"></script>
 </head>
 <body>
   <main id="top" class="shell">
@@ -56,15 +56,8 @@
       </header>
       <div class="machine">
         <section id="draw" class="draw-card" aria-labelledby="draw-title">
-          <div class="card-heading">
-            <h2 id="draw-title" class="sr-only">お題の絵文字</h2>
-            <fieldset class="count"><legend class="sr-only">絵文字の個数</legend>
-              <label><input type="radio" name="count" value="1" checked><span>1個</span></label>
-              <label><input type="radio" name="count" value="2"><span>2個</span></label>
-              <label><input type="radio" name="count" value="3"><span>3個</span></label>
-            </fieldset>
-            <label class="checkbox-option skip-option"><input type="checkbox" id="skip-animation"><span>演出をスキップ</span></label>
-          </div>
+          <div class="robot-face" aria-hidden="true"></div>
+          <h2 id="draw-title" class="sr-only">お題の絵文字</h2>
           <div class="stage" id="stage" data-capsule="idle">
             <div class="stage-window">
               <div id="emoji-display" class="emoji-display"></div>
@@ -72,9 +65,45 @@
             </div>
           </div>
           <div class="action-row">
-            <button type="button" id="draw-button" class="draw-button"><span>絵文字ガチャを引く</span></button>
-            <button type="button" id="lock-emoji" class="action-button" aria-label="絵文字ロック" title="絵文字をロック" aria-pressed="false" disabled><span data-icon="unlock"></span></button>
-            <button type="button" id="favorite" class="action-button" aria-label="お気に入り" title="お気に入りに保存" aria-pressed="false" disabled><span data-icon="heart"></span></button>
+            <div class="draw-options">
+              <fieldset class="count"><legend class="sr-only">絵文字の個数</legend>
+                <label><input type="radio" name="count" value="1" checked><span>1個</span></label>
+                <label><input type="radio" name="count" value="2"><span>2個</span></label>
+                <label><input type="radio" name="count" value="3"><span>3個</span></label>
+              </fieldset>
+              <label class="checkbox-option skip-option"><input type="checkbox" id="skip-animation"><span>演出をスキップ</span></label>
+            </div>
+            <button type="button" id="draw-button" class="draw-button" title="レバーを回すかタップしてガチャを引く">
+              <svg viewBox="-50 -50 100 100" aria-hidden="true" stroke-linecap="round">
+                <circle r="47" fill="#ab322c"/>
+                <circle cy="-2" r="45" fill="#e74b40"/>
+                <path d="M-34 -23 A41 41 0 0 1 22 -35" fill="none" stroke="#ff9983" stroke-width="5"/>
+                <circle r="47" fill="none" stroke="currentColor" stroke-width="5"/>
+              </svg>
+              <svg class="lever" viewBox="-50 -50 100 100" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+                <g transform="rotate(-32)">
+                  <defs>
+                    <path id="grip" d="M-46 -9 Q-46 -18 -35 -18 L-16 -15 Q0 -12 16 -15 L35 -18 Q46 -18 46 -9 V9 Q46 18 35 18 L16 15 Q0 12 -16 15 L-35 18 Q-46 18 -46 9Z" stroke="currentColor"/>
+                  </defs>
+                  <use href="#grip" y="4" fill="#9b3028" stroke-width="3"/>
+                  <use href="#grip" fill="#ebc68a" stroke-width="4"/>
+                  <path d="M-44 -9Q-44 -17 -35 -16Q0 -9 35 -16Q44 -17 44 -9V4Q44 11 34 11Q0 4 -34 11Q-44 11 -44 4Z" fill="#fff6df"/>
+                  <path d="M-36 -12Q0 -5 36 -12" stroke="#fff" stroke-width="3" fill="none"/>
+                  <path d="M-8 -6V5 M0 -6V5 M8 -6V5" stroke="currentColor" stroke-width="3.4"/>
+                  <circle cx="-33" r="3.4" fill="currentColor"/>
+                  <circle cx="33" r="3.4" fill="currentColor"/>
+                </g>
+              </svg>
+              <span class="sr-only">絵文字ガチャを引く</span>
+            </button>
+            <div class="result-actions">
+              <button type="button" id="lock-emoji" class="action-button" aria-label="絵文字ロック" title="絵文字をロック" aria-pressed="false" disabled>
+                <span data-icon="unlock"></span><span>ロック</span>
+              </button>
+              <button type="button" id="favorite" class="action-button" aria-label="お気に入り" title="お気に入りに保存" aria-pressed="false" disabled>
+                <span data-icon="heart"></span><span>お気に入り</span>
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -117,8 +146,8 @@
       <section id="saved" class="saved-card" aria-labelledby="saved-title">
         <h2 id="saved-title" class="sr-only">履歴・お気に入り</h2>
         <div class="saved-tabs" role="tablist" aria-labelledby="saved-title">
-          <button type="button" id="history-tab" role="tab" aria-controls="saved-panel" aria-selected="true" data-list="history">履歴</button>
-          <button type="button" id="favorites-tab" role="tab" aria-controls="saved-panel" aria-selected="false" tabindex="-1" data-list="favorites">お気に入り</button>
+          <button type="button" id="history-tab" role="tab" aria-controls="saved-panel" aria-selected="true" data-list="history"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/></svg>履歴</button>
+          <button type="button" id="favorites-tab" role="tab" aria-controls="saved-panel" aria-selected="false" tabindex="-1" data-list="favorites"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.6 12.4a5.6 5.6 0 0 1 8-7.9L12 5l.4-.5a5.6 5.6 0 0 1 8 7.9Z"/></svg>お気に入り</button>
         </div>
         <div id="saved-panel" class="saved-panel" role="tabpanel" aria-labelledby="history-tab" tabindex="0">
           <div id="saved-content"></div>
